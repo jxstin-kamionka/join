@@ -1,0 +1,633 @@
+.board-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: auto;
+  padding-top: 106px;
+  padding-bottom: 32px;
+}
+
+.board-header h1 {
+  font-size: 61px;
+  font-weight: 700;
+}
+
+.action-container {
+  display: flex;
+  gap: 10px;
+}
+
+.action-container input {
+  padding-right: 32px;
+  padding-left: 32px;
+}
+
+.task-board {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  width: 100%;
+}
+
+.task-column {
+  display: flex;
+  flex-direction: column;
+  background-color: #f4f5f7;
+  border-radius: 6px;
+  flex: 1 1 calc(25% - 16px);
+  min-width: 275px;
+}
+
+.task-table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #42526e;
+  max-width: 320px;
+  min-width: 240px;
+}
+
+.task-table-header button {
+  height: 32px;
+  width: 32px;
+  margin: 0;
+  padding: 0;
+}
+
+.task-table-colum {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 393px);
+  overflow-y: scroll;
+  padding-bottom: 8px;
+  display: flex;
+  scrollbar-width: none;
+}
+
+.task {
+  background-color: #ffffff;
+  box-shadow: 0px 0px 5px 1px rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+  min-height: 235px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 12px;
+  cursor: pointer;
+  margin: 16px;
+  max-width: 100%;
+  width: 245px;
+  touch-action: none;
+  user-select: none;
+}
+
+.task:active {
+  transform: rotate(4deg);
+}
+
+.task-name {
+  background-color: #0038ff;
+  color: white;
+  border-radius: 4px;
+  width: 62%;
+  text-align: center;
+  padding: 4px;
+  margin-bottom: 12px;
+}
+
+.task-discription-headline {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.task-discription-secontline {
+  font-weight: 400;
+  margin-bottom: 12px;
+  color: #a8a8a8;
+  line-height: 1.4;
+  min-height: calc(2 * 1em * 1.4);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+}
+
+.task-subtasks {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding-bottom: 12px;
+}
+
+.task-users {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.task-users img {
+  width: 32px;
+  height: 32px;
+}
+
+.no-task-placeholder {
+  outline: 2px dashed #6b7280;
+  background: #ffffff;
+  width: calc(100% - 16px);
+  height: 25%;
+  min-height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  margin: 8px;
+  margin-top: 16px;
+  color: #a8a8a8;
+}
+
+.dropzone {
+  width: 100%;
+  height: 100%;
+  max-width: 320px;
+  min-width: 240px;
+}
+
+.dropzone.over {
+  outline: 2px dashed #8aa7ff;
+  background: #ffffff;
+}
+
+.task.dragging {
+  opacity: 0.3;
+}
+
+.task-overlay-section {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 100%;
+  background-color: rgba(15, 23, 42, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+}
+
+.task-overlay {
+  background-color: #ffffff;
+  border-radius: 30px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.task-name-open {
+  width: auto;
+}
+
+.task-overlay::-webkit-scrollbar {
+  width: 0px;
+}
+
+.task-overlay-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 32px;
+  width: 95%;
+  margin-left: 32px;
+  margin-right: 32px;
+}
+
+.task-overlay-header h1 {
+  font-size: 61px;
+  font-weight: 700;
+}
+
+.close-btn {
+  cursor: pointer;
+  width: 24px;
+}
+
+.close-btn:hover {
+  background-color: #eeeeee;
+  border-radius: 100%;
+}
+
+.task-overlay-content {
+  display: flex;
+  gap: 48px;
+  margin-left: 74px;
+  margin-right: 74px;
+  margin-top: 32px;
+}
+
+.task-overlay-content-right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #2a3647;
+  gap: 16px;
+}
+
+.task-overlay-footer span {
+  color: #ff8190;
+}
+
+.task-overlay-content-right input {
+  width: 440px;
+  padding: 12px;
+}
+
+.task-overlay-content-right textarea {
+  border-radius: 10px;
+  padding-bottom: 72px;
+  padding-left: 12px;
+  padding-top: 12px;
+  border: solid 0.5px;
+  border-color: #d1d1d1;
+  width: 440px;
+  max-height: 120px;
+}
+
+.task-overlay-content-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #2a3647;
+  gap: 16px;
+}
+
+.task-overlay-content-left input {
+  width: 440px;
+  padding: 12px;
+}
+
+.task-overlay-content-left select {
+  width: 440px;
+  padding: 12px;
+  border: solid 0.5px;
+  border-color: #d1d1d1;
+  border-radius: 10px;
+}
+
+.assignee-select-overlay {
+  width: 440px;
+  padding: 12px;
+  border: solid 0.5px;
+  border-color: #d1d1d1;
+  border-radius: 10px;
+}
+
+.task-overlay-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 32px;
+  width: 100%;
+}
+
+.task-overlay-footer span {
+  color: #ff8190;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1480px) {
+  .task-overlay-content-right input,
+  .task-overlay-content-left select,
+  .task-overlay-content-right textarea,
+  .task-overlay-content-left input,
+  .assignee-select-overlay,
+  .subtask-list,
+  .subtask-item {
+    max-width: 290px;
+  }
+  #edit-subtask-list {
+    max-width: 100% !important;
+  }
+
+  .task-board {
+    flex-direction: column;
+    gap: 24px;
+    margin-bottom: 70px;
+  }
+
+  .task-column {
+    width: 100%;
+    align-items: flex-start;
+  }
+
+  .task-table-colum {
+    flex-direction: row;
+    gap: 16px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    width: 100%;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: auto;
+  }
+
+  .task-table-colum::-webkit-scrollbar {
+    height: 16px;
+  }
+  .task-table-colum::-webkit-scrollbar-thumb {
+    background-color: #c1c1c1;
+    border-radius: 10px;
+  }
+  -task-table-colum::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .dropzone {
+    max-width: 100%;
+    min-width: unset;
+    height: 300px;
+  }
+
+  .task {
+    flex: 0 0 260px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .task {
+    width: 100% !important;
+  }
+}
+
+@media (max-width: 1065px) {
+  .task-table-colum {
+    align-items: center;
+  }
+
+  .task-overlay-header {
+    width: unset;
+  }
+}
+
+@media (max-width: 1024px) {
+  .task-column {
+    flex: 1 1 calc(50% - 16px); /* 2 Spalten */
+  }
+  .task-table-colum {
+    max-height: 600px;
+  }
+  .task-overlay-open {
+    width: 80% !important;
+  }
+}
+
+@media (max-width: 900px) {
+  .task-overlay {
+    height: 80%;
+    padding-bottom: 100px;
+  }
+
+  .task-overlay-content-right input,
+  .task-overlay-content-left select,
+  .task-overlay-content-right textarea,
+  .task-overlay-content-left input,
+  .assignee-select-overlay {
+    max-width: 396px;
+  }
+
+  .task-overlay-footer {
+    justify-content: flex-end;
+    padding-bottom: 100px;
+  }
+
+  .task-overlay-footer div {
+    max-width: 396px;
+    display: flex;
+    gap: 32px;
+    justify-content: flex-end;
+    position: fixed;
+    bottom: 180px;
+  }
+
+  .priority-container {
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 780px) {
+  .task-overlay-footer {
+    flex-direction: column;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 755px) {
+  #open-add-task-overlay {
+    display: none;
+  }
+  .board-header {
+    flex-direction: column;
+    height: auto;
+    gap: 16px;
+    padding: 24px;
+  }
+  .board-section {
+    margin-left: 12px;
+    margin-right: 12px;
+  }
+  .task-overlay-open {
+    width: 90% !important;
+  }
+}
+
+@media (max-width: 605px) {
+  #detail-close-btn {
+    padding: 0;
+    margin: 0 !important;
+    margin-right: 12px !important;
+  }
+
+  .detail-user-row button {
+    padding-top: 15px;
+    padding-right: 16px;
+    padding-bottom: 15px;
+    padding-left: 16px;
+    border-radius: 8px;
+    width: auto !important;
+  }
+
+  .task-overlay-open-head {
+    align-items: center;
+    justify-content: space-between !important;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+  .task-overlay-open-head button {
+    width: 0px !important;
+  }
+
+  .task-overlay-footer {
+    width: 100%;
+  }
+  .task-overlay-open-actions button {
+    width: 12px !important;
+  }
+
+  .task-overlay-footer button {
+    padding-left: 16px;
+    padding-right: 16px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    font-size: 18px;
+    width: unset;
+  }
+
+  .task-overlay-footer img {
+    width: 14px;
+  }
+  .task-table-header {
+    max-width: 100%;
+  }
+  .task {
+    max-width: 320px !important;
+    width: none !important;
+  }
+  .task-column {
+    align-items: center;
+    overflow: scroll;
+    max-height: 331px;
+  }
+  .task-column::-webkit-scrollbar {
+    width: 0px;
+  }
+
+  .task-overlay-header {
+    margin-left: 16px;
+    margin-right: 16px;
+    align-items: center;
+  }
+
+  .task-overlay-header h1 {
+    font-size: 56px;
+  }
+
+  .add-task-overlay-content {
+    margin-left: 16px;
+    margin-right: 16px;
+    align-items: center;
+    flex-direction: column;
+  }
+
+  .task-overlay-footer {
+    margin-left: 32px;
+    margin-right: 32px;
+  }
+
+  .priority-container {
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 600px) {
+  .icon-btn {
+    height: 40px !important;
+    width: 40px !important;
+  }
+
+  .task-overlay-open-actions {
+    gap: 75px !important;
+    margin-right: 15px;
+  }
+}
+
+@media (max-width: 540px) {
+  .task-overlay-header {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .subtask-input-row-overlay {
+    width: 265px;
+  }
+
+  .task-overlay-content-right input,
+  .task-overlay-content-right textarea,
+  .task-overlay-content-left select,
+  .task-overlay-content-left input,
+  .assignee-select-overlay {
+    width: 265px !important;
+  }
+
+  .task-overlay-footer {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .task-overlay-footer div {
+    justify-content: center;
+  }
+}
+
+/* =========================================================
+   ✅ Detail-Overlay: Slide-In von rechts + z-index + zentriert
+   ========================================================= */
+
+#task-detail-overlay.task-detail-overlay {
+  position: fixed;
+  inset: 0;
+
+  /* ✅ Zentriert das Panel im Screen */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background-color: rgba(15, 23, 42, 0.35);
+
+  /* ✅ z-index */
+  z-index: 1000;
+
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease;
+}
+
+/* Panel */
+#task-detail-overlay.task-detail-overlay .task-overlay-open {
+  /* ✅ über dem Backdrop */
+  z-index: 1001;
+
+  /* ✅ damit es nicht aus dem Viewport läuft */
+  max-height: 90vh;
+  overflow-y: auto;
+
+  /* ✅ Slide-in von rechts */
+  transform: translateX(50%);
+  position: initial;
+  left: 50%;
+  top: 50%;
+  transition: transform 280ms ease;
+  will-change: transform;
+}
+
+/* geöffnet */
+#task-detail-overlay.task-detail-overlay.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#task-detail-overlay.task-detail-overlay.is-open .task-overlay-open {
+  transform: translateX(0);
+}
+
+/* schließend */
+#task-detail-overlay.task-detail-overlay.is-closing {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#task-detail-overlay.task-detail-overlay.is-closing .task-overlay-open {
+  transform: translateX(110%);
+}
